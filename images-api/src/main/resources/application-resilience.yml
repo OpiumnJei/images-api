@@ -136,18 +136,6 @@ resilience4j:
 
 # ============================================
 # ACTUATOR - Endpoints de monitoreo
-# ============================================
-
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info,metrics,circuitbreakers,ratelimiters,retries
-  endpoint:
-    health:
-      show-details: always
-  health:
-    circuitbreakers:
-      enabled: true
-    ratelimiters:
-      enabled: true
+# NOTA: la exposicion de Actuator se define por perfil
+# (application-dev.properties, application-prod.properties y
+# application-render.properties), no aqui de forma global.
