@@ -30,6 +30,5 @@ services:
       # CORS - Actualizar con tu dominio de frontend
       - key: CORS_ALLOWED_ORIGINS
         value: "*"
-      # Optimización de memoria para tier gratuito
-      - key: JAVA_OPTS
-        value: "-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -XX:+UseG1GC -XX:+UseStringDeduplication"
+      # La JVM se ajusta en el Dockerfile (ENTRYPOINT exec):
+      # un JAVA_OPTS aqui no se aplicaria porque no hay shell que lo expanda.
